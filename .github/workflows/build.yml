@@ -11,10 +11,13 @@ jobs:
           java-version: 21
       - name: Ekstrak ZIP
         run: unzip -q music-you-fix403.zip
+      - name: Pasang tanda tangan
+        working-directory: music-you-1.1.3
+        run: sed -i '/isShrinkResources = true/a signingConfig = signingConfigs.getByName("debug")' app/build.gradle.kts
       - name: Build
         working-directory: music-you-1.1.3
-        run: chmod +x gradlew && ./gradlew :app:assembleDebug
+        run: chmod +x gradlew && ./gradlew :app:assembleRelease
       - uses: actions/upload-artifact@v4
         with:
-          name: music-you-debug
-          path: music-you-1.1.3/app/build/outputs/apk/debug/*.apk
+          name: music-you-release
+          path: music-you-1.1.3/app/build/outputs/apk/release/*.apk
